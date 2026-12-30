@@ -22,6 +22,8 @@
     <script>document.documentElement.classList.add("js");</script>
     <script src="/scripts/analytics.js" defer></script>
     <style>
+      /* Spacing: --section between sections, --row between items, --head under a heading. */
+      :root { --section: 72px; --row: 40px; --head: 20px; }
       :root { --bg: #fff; --fg: #17181a; --quiet: #66696e; --edge: #0000001a; --bone: #ececee; --sheen: #ffffffb3; }
       @media (prefers-color-scheme: dark) {
         :root { --bg: #121314; --fg: #ececed; --quiet: #a0a3a8; --edge: #ffffff1f; --bone: #222427; --sheen: #ffffff14; }
@@ -46,7 +48,7 @@
       h2 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; }
       h3 { font-size: 1rem; font-weight: 500; }
       p { text-wrap: pretty; }
-      section { margin-top: 84px; }
+      section { margin-top: var(--section); }
       .quiet { color: var(--quiet); }
       .thumb { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px var(--edge); }
 
@@ -82,31 +84,33 @@
       @keyframes sweep { to { transform: translateX(100%); } }
       .js .print img, .js .thumb img { transition: opacity 0.35s ease; }
       .js .wait img { opacity: 0; }
-      .bar { display: block; width: 45%; height: 1em; margin-top: 14px; border-radius: 4px; background: var(--bone); }
+      .bar { display: block; width: 45%; height: 1em; margin-block: 16px 4px; border-radius: 4px; background: var(--bone); }
 
-      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px 24px; margin-top: 56px; }
-      .grid h3 { margin-top: 14px; }
-      .list { display: grid; gap: 36px; margin-top: 60px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--row) 24px; margin-top: var(--head); }
+      .grid h3 { margin-top: 12px; }
+      .list { display: grid; gap: var(--row); margin-top: var(--row); }
       .list .perch { display: grid; grid-template-columns: 168px 1fr; gap: 22px; align-items: center; }
-      .games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px 20px; margin-top: 52px; }
+      .games { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--row) 20px; margin-top: var(--head); }
       .games .thumb { aspect-ratio: 4 / 3; display: grid; place-items: center; font-size: 2.6rem; }
       .games .thumb > * { grid-area: 1 / 1; }
       .games img { height: 100%; object-fit: cover; }
-      .games h3 { margin-top: 10px; }
+      .games h3 { margin-top: 12px; }
       a:hover h3, .links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 
-      .work { display: grid; gap: 10px; margin-top: 18px; padding: 0; list-style: none; }
+      .work { display: grid; gap: 10px; margin-top: var(--head); padding: 0; list-style: none; }
       .work .quiet { white-space: nowrap; }
-      .links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px; }
+      .links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: calc(var(--head) - 8px); }
       .links a { padding-block: 8px; text-decoration-color: var(--quiet); }
       .links a:hover { text-decoration-color: currentColor; }
 
-      #frog { position: absolute; left: 0; top: 0; width: 46px; pointer-events: none; transform-origin: 50% 100%; z-index: 2; visibility: hidden; }
+      #frog { position: absolute; left: 0; top: 0; width: 38px; pointer-events: none; transform-origin: 50% 100%; z-index: 2; visibility: hidden; }
       #frog svg { display: block; width: 100%; overflow: visible; }
       #frog .lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); }
       #frog.blink .lid { transform: scaleY(1); }
 
       @media (max-width: 520px) {
+        :root { --section: 60px; }
+        .links { justify-content: space-between; column-gap: 8px; }
         .grid { grid-template-columns: 1fr; }
         .list .perch { grid-template-columns: 124px 1fr; gap: 16px; }
         .games { grid-template-columns: 1fr 1fr; }
@@ -131,7 +135,7 @@
           <a class="perch" href="https://wingback.dev" target="_blank" rel="noopener">
             <div class="thumb wait"><img fetchpriority="high" decoding="async" src="assets/products/wingback-640.webp" srcset="assets/products/wingback-640.webp 640w, assets/products/wingback-1080.webp 1080w" sizes="(max-width: 520px) calc(100vw - 40px), 310px" width="1080" height="675" alt="Wingback homepage" /></div>
             <h3>Wingback</h3>
-            <p class="quiet">Tests every code change in a running copy of your app.</p>
+            <p class="quiet">Tests every change to your app.</p>
           </a>
           <a class="perch" href="https://botrecap.com" target="_blank" rel="noopener">
             <div class="thumb wait"><img decoding="async" src="assets/products/botrecap-640.webp" srcset="assets/products/botrecap-640.webp 640w, assets/products/botrecap-1080.webp 1080w" sizes="(max-width: 520px) calc(100vw - 40px), 310px" width="1080" height="675" alt="BotRecap homepage" /></div>
@@ -141,7 +145,7 @@
           <a class="perch" href="https://viralpatterns.co" target="_blank" rel="noopener">
             <div class="thumb wait"><img loading="lazy" decoding="async" src="assets/products/viralpatterns-640.webp" srcset="assets/products/viralpatterns-640.webp 640w, assets/products/viralpatterns-1080.webp 1080w" sizes="(max-width: 520px) calc(100vw - 40px), 310px" width="1080" height="675" alt="Viral Patterns homepage" /></div>
             <h3>Viral Patterns</h3>
-            <p class="quiet">Proven hooks and formats for your AI agent.</p>
+            <p class="quiet">Viral hooks and formats for AI agents.</p>
           </a>
           <a class="perch" href="https://cutsfolio.com" target="_blank" rel="noopener">
             <div class="thumb wait"><img loading="lazy" decoding="async" src="assets/products/cutsfolio-640.webp" srcset="assets/products/cutsfolio-640.webp 640w, assets/products/cutsfolio-1080.webp 1080w" sizes="(max-width: 520px) calc(100vw - 40px), 310px" width="1080" height="675" alt="Cutsfolio homepage" /></div>
@@ -285,7 +289,7 @@
         };
         const pose = (x, y, sx = 1, sy = 1, tilt = 0) => {
           at = { x, y };
-          frog.style.transform = `translate(${x - 23}px, ${y - frog.offsetHeight}px) rotate(${tilt}deg) scale(${sx}, ${sy})`;
+          frog.style.transform = `translate(${x - 19}px, ${y - frog.offsetHeight}px) rotate(${tilt}deg) scale(${sx}, ${sy})`;
         };
         const rest = () => { const s = spot(perch); pose(s.x, s.y); };
         const look = (dx, dy) => pupils.setAttribute("transform", `translate(${dx} ${dy})`);
