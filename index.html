@@ -2,1106 +2,367 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script src="/scripts/analytics.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Akbar Ali, product engineer</title>
+    <meta
+      name="description"
+      content="Akbar Ali designs and builds software products, including Wingback, BotRecap, Viral Patterns and Cutsfolio."
+    />
+    <meta property="og:title" content="Akbar Ali, product engineer" />
+    <meta property="og:description" content="Wingback, BotRecap, Viral Patterns, Cutsfolio and more." />
+    <meta property="og:image" content="https://akbrews.com/assets/products/og.jpg" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-    <title>Web developer and designer | Akbar Ali | Pulimoodan</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            fontFamily: {
-              montserrat: ["Montserrat", "sans-serif"],
-            },
-          },
-        },
-      };
-    </script>
+    <!-- The font never blocks the first paint: it loads as print, then switches on. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap" /></noscript>
+    <link rel="preload" href="games.json" as="fetch" crossorigin />
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="/scripts/analytics.js" defer></script>
     <style>
-      html {
-        scroll-behavior: smooth;
+      :root { --bg: #fff; --fg: #17181a; --quiet: #66696e; --edge: #0000001a; --bone: #ececee; --sheen: #ffffffb3; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #121314; --fg: #ececed; --quiet: #a0a3a8; --edge: #ffffff1f; --bone: #222427; --sheen: #ffffff14; }
       }
+      * { box-sizing: border-box; margin: 0; }
+      html { -webkit-text-size-adjust: 100%; }
       body {
-        background-color: #faf9f7;
+        position: relative;
+        max-width: 680px;
+        margin-inline: auto;
+        padding: clamp(40px, 9vh, 88px) 20px 72px;
+        background: var(--bg);
+        color: var(--fg);
+        font: 400 16px/1.5 "Host Grotesk", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
       }
-      html.dark body,
-      body.dark {
-        background-color: #1a1917;
+      a { color: inherit; text-decoration: none; }
+      :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+      img { display: block; width: 100%; height: auto; }
+      h1 { max-width: 27em; font-size: 1.25rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.015em; text-wrap: balance; }
+      h2 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; }
+      h3 { font-size: 1rem; font-weight: 500; }
+      p { text-wrap: pretty; }
+      section { margin-top: 84px; }
+      .quiet { color: var(--quiet); }
+      .thumb { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px var(--edge); }
+
+      /* Photos: a small stack of loose prints. */
+      .photos { display: flex; padding-left: 4px; margin-bottom: 30px; }
+      .photos .print {
+        width: 76px; aspect-ratio: 4 / 5; position: relative; overflow: hidden; border-radius: 8px;
+        box-shadow: 0 0 0 3px var(--bg), 0 4px 12px 2px #00000024;
+        transform: rotate(var(--r)) translateY(var(--y));
+        transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1);
       }
-      #scroll-progress {
-        transform-origin: left;
-        transform: scaleX(0);
+      .photos .print + .print { margin-left: -14px; }
+      .photos .print:nth-child(1) { --r: -7deg; --y: 2px; }
+      .photos .print:nth-child(2) { --r: 4deg; --y: -3px; }
+      .photos .print:nth-child(3) { --r: -4deg; --y: 3px; }
+      .photos .print:nth-child(4) { --r: 7deg; --y: -1px; }
+      @media (hover: hover) {
+        .photos .print:hover { transform: rotate(0deg) translateY(-6px) scale(1.08); z-index: 1; }
       }
-      .reveal {
-        opacity: 0;
-        transform: translateY(14px);
-        transition: opacity 0.6s ease, transform 0.6s ease;
+      @media (prefers-reduced-motion: reduce) { .photos .print, .js img { transition: none !important; } .js .wait::after { animation: none; } }
+      h1 span { display: block; color: var(--quiet); font-weight: 400; }
+
+      .print img { height: 100%; object-fit: cover; }
+
+      /* Shimmer: a soft light sweeps each frame until its picture is ready. */
+      .js .wait { background: var(--bone); }
+      .js .wait::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(100deg, transparent 25%, var(--sheen) 50%, transparent 75%);
+        transform: translateX(-100%);
+        animation: sweep 1.4s ease-in-out infinite;
       }
-      .reveal.in-view {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .link-underline {
-        background-image: linear-gradient(currentColor, currentColor);
-        background-position: 0 100%;
-        background-repeat: no-repeat;
-        background-size: 0% 1px;
-        transition: background-size 0.3s ease;
-      }
-      .link-underline:hover {
-        background-size: 100% 1px;
-      }
-      .divider-fade {
-        background: linear-gradient(
-          to right,
-          transparent,
-          rgb(231 229 228) 50%,
-          transparent
-        );
-      }
-      .dark .divider-fade {
-        background: linear-gradient(
-          to right,
-          transparent,
-          rgb(68 64 60) 50%,
-          transparent
-        );
+      @keyframes sweep { to { transform: translateX(100%); } }
+      .js .print img, .js .thumb img { transition: opacity 0.35s ease; }
+      .js .wait img { opacity: 0; }
+      .bar { display: block; width: 45%; height: 1em; margin-top: 14px; border-radius: 4px; background: var(--bone); }
+
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px 24px; margin-top: 56px; }
+      .grid h3 { margin-top: 14px; }
+      .list { display: grid; gap: 36px; margin-top: 60px; }
+      .list .perch { display: grid; grid-template-columns: 168px 1fr; gap: 22px; align-items: center; }
+      .games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px 20px; margin-top: 52px; }
+      .games .thumb { aspect-ratio: 4 / 3; display: grid; place-items: center; font-size: 2.6rem; }
+      .games .thumb > * { grid-area: 1 / 1; }
+      .games img { height: 100%; object-fit: cover; }
+      .games h3 { margin-top: 10px; }
+      a:hover h3, .links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+
+      .work { display: grid; gap: 10px; margin-top: 18px; padding: 0; list-style: none; }
+      .work .quiet { white-space: nowrap; }
+      .links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px; }
+      .links a { padding-block: 8px; text-decoration-color: var(--quiet); }
+      .links a:hover { text-decoration-color: currentColor; }
+
+      #frog { position: absolute; left: 0; top: 0; width: 46px; pointer-events: none; transform-origin: 50% 100%; z-index: 2; visibility: hidden; }
+      #frog svg { display: block; width: 100%; overflow: visible; }
+      #frog .lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); }
+      #frog.blink .lid { transform: scaleY(1); }
+
+      @media (max-width: 520px) {
+        .grid { grid-template-columns: 1fr; }
+        .list .perch { grid-template-columns: 124px 1fr; gap: 16px; }
+        .games { grid-template-columns: 1fr 1fr; }
       }
     </style>
   </head>
   <body>
-    <div
-      id="scroll-progress"
-      class="fixed top-0 left-0 h-[2px] w-full bg-amber-600 dark:bg-amber-500 z-50"
-    ></div>
-    <div
-      id="wrapper"
-      class="bg-[#faf9f7] dark:bg-[#1a1917] relative min-h-screen transition-colors duration-300"
-    >
-      <button
-        id="dark-toggle"
-        aria-label="Toggle dark mode"
-        class="w-8 h-8 flex items-center justify-center border border-stone-200 dark:border-stone-700 dark:text-white rounded fixed top-4 right-4 backdrop-blur bg-[#faf9f7]/70 dark:bg-[#1a1917]/70 transition-transform hover:scale-105 z-40"
-      >
-        <svg
-          id="sun-icon"
-          class="w-5 hidden"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
-          />
-        </svg>
-        <svg
-          id="moon-icon"
-          class="w-4"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"
-          />
-        </svg>
-      </button>
-
-      <div
-        class="font-montserrat max-w-[700px] mx-auto py-12 flex flex-col gap-6 p-4"
-      >
-        <h1 class="font-medium dark:text-white">
-          👋 Hi there, I'm <span class="font-bold">Akbar</span>
-        </h1>
-
-        <div class="flex items-center gap-3 text-sm flex-wrap">
-          <div
-            class="rounded bg-amber-100 border border-amber-200 px-3 py-1 font-medium text-amber-900 dark:border-amber-800/40 dark:bg-amber-950/50 dark:text-amber-200 transition-transform duration-200 hover:-translate-y-0.5"
-          >
-            Web Developer
-          </div>
-          <div
-            class="rounded bg-amber-100 border border-amber-200 px-3 py-1 font-medium text-amber-900 dark:border-amber-800/40 dark:bg-amber-950/50 dark:text-amber-200 transition-transform duration-200 hover:-translate-y-0.5"
-          >
-            UX Designer
-          </div>
-          <div
-            class="rounded bg-amber-100 border border-amber-200 px-3 py-1 font-medium text-amber-900 dark:border-amber-800/40 dark:bg-amber-950/50 dark:text-amber-200 transition-transform duration-200 hover:-translate-y-0.5"
-          >
-            Writer
-          </div>
-        </div>
-
-        <div class="relative gap-4 flex flex-col reveal">
-          <span
-            class="font-bold text-amber-700 md:absolute md:top-0 md:left-[-20px] md:translate-x-[-100%] dark:text-amber-500"
-          >
-            ✨ About
-          </span>
-          <div class="flex items-center gap-3 text-sm flex-wrap">
-            <div
-              class="h-[170px] w-[130px] rounded-md border border-stone-200 dark:border-stone-700 overflow-hidden"
-            >
-              <img
-                src="assets/images/1.jpg"
-                alt="Portrait 0"
-                class="h-full w-full object-cover transition-transform duration-300 hover:scale-110"
-              />
-            </div>
-            <div
-              class="h-[170px] w-[130px] rounded-md border border-stone-200 dark:border-stone-700 overflow-hidden"
-            >
-              <img
-                src="assets/images/2.jpg"
-                alt="Portrait 1"
-                class="h-full w-full object-cover transition-transform duration-300 hover:scale-110"
-              />
-            </div>
-            <div
-              class="h-[170px] w-[130px] rounded-md border border-stone-200 dark:border-stone-700 overflow-hidden"
-            >
-              <img
-                src="assets/images/3.jpg"
-                alt="Portrait 2"
-                class="h-full w-full object-cover transition-transform duration-300 hover:scale-110"
-              />
-            </div>
-            <div
-              class="h-[170px] w-[130px] rounded-md border border-stone-200 dark:border-stone-700 overflow-hidden"
-            >
-              <img
-                src="assets/images/4.jpg"
-                alt="Portrait 3"
-                class="h-full w-full object-cover transition-transform duration-300 hover:scale-110"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="flex flex-col gap-4 text-sm leading-6 font-medium dark:font-normal dark:text-white relative reveal"
-        >
-          <p>
-            Started from my high school, curious about games and computers,
-            I've tried everything found interesting to me until I realized that
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >web development</span
-            >
-            is my favourite ⭐.
-          </p>
-          <p>
-            I was doing
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >freelance</span
-            >
-            web designing and development ⌨️ (mostly static websites) during my
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >high school</span
-            >, to buy my first personal computer 🖥️ and accessories. Yes, I've
-            learnt web development with my old smartphone 📱 and eventually my
-            friend helped me with his computer to deliver my freelance gigs.
-          </p>
-          <p>
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >Game development</span
-            >
-            🎮 was the main attraction for me to get into technologies and
-            still I'm trying out things and making games as a
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >hobby</span
-            >
-            (I must say, I'm not an expert).
-          </p>
-          <p>
-            Useful
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >links</span
-            >
-            :
-          </p>
-
-          <div class="flex items-center gap-4 flex-wrap">
-            <a
-              href="https://medium.com/@pulimoodan"
-              target="_blank"
-              class="text-amber-700 flex items-center gap-1 dark:text-amber-400 link-underline"
-            >
-              <img
-                src="assets/icons/medium.png"
-                alt="Social media icon"
-                class="w-4 rounded"
-              />
-              <div class="flex items-center">
-                some discoveries
-                <svg
-                  class="w-4"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-              </div>
-            </a>
-            <a
-              href="https://www.twitter.com/heyakbarali"
-              target="_blank"
-              class="text-amber-700 flex items-center gap-1 dark:text-amber-400 link-underline"
-            >
-              <img
-                src="assets/icons/twitter.png"
-                alt="Social media icon"
-                class="w-4 rounded"
-              />
-              <div class="flex items-center">
-                random thoughts
-                <svg
-                  class="w-4"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-              </div>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/pulimoodan"
-              target="_blank"
-              class="text-amber-700 flex items-center gap-1 dark:text-amber-400 link-underline"
-            >
-              <img
-                src="assets/icons/linkedin.png"
-                alt="Social media icon"
-                class="w-4 rounded"
-              />
-              <div class="flex items-center">
-                professional talks
-                <svg
-                  class="w-4"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-              </div>
-            </a>
-            <a
-              href="https://www.github.com/pulimoodan"
-              target="_blank"
-              class="text-amber-700 flex items-center gap-1 dark:text-amber-400 link-underline"
-            >
-              <img
-                src="assets/icons/github.png"
-                alt="Social media icon"
-                class="w-4 rounded"
-              />
-              <div class="flex items-center">
-                valuable lines of code
-                <svg
-                  class="w-4"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-              </div>
-            </a>
-            <a
-              href="mailto:akbaraliongo@gmail.com"
-              target="_blank"
-              class="text-amber-700 flex items-center gap-1 dark:text-amber-400 link-underline"
-            >
-              <img
-                src="assets/icons/mail.png"
-                alt="Social media icon"
-                class="w-4 rounded"
-              />
-              <div class="flex items-center">
-                write an email
-                <svg
-                  class="w-4"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <div class="h-[1px] divider-fade"></div>
-
-        <div
-          class="flex flex-col gap-4 text-sm leading-6 font-medium dark:font-normal dark:text-white relative reveal"
-        >
-          <span
-            class="font-bold text-amber-700 md:absolute md:top-0 md:left-[-20px] md:translate-x-[-100%] dark:text-amber-500"
-          >
-            ✨ Skills
-          </span>
-          <p>
-            New
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >tech stacks</span
-            >
-            and
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >tools</span
-            >
-            always drive me curious. I try to learn and test new technologies
-            pop up in the market. Here are my
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >favourites</span
-            >
-            :
-          </p>
-
-          <div class="flex gap-4 items-center flex-wrap">
-            <div
-              class="flex items-center gap-2 px-4 py-2 bg-stone-100 rounded-lg border border-stone-200 dark:border-stone-700 dark:bg-stone-800/50 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50"
-            >
-              <img src="assets/icons/react.png" alt="Skill icon" class="h-6" />
-              <span>React</span>
-            </div>
-            <div
-              class="flex items-center gap-2 px-4 py-2 bg-stone-100 rounded-lg border border-stone-200 dark:border-stone-700 dark:bg-stone-800/50 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50"
-            >
-              <img src="assets/icons/next.png" alt="Skill icon" class="h-6" />
-              <span>Next</span>
-            </div>
-            <div
-              class="flex items-center gap-2 px-4 py-2 bg-stone-100 rounded-lg border border-stone-200 dark:border-stone-700 dark:bg-stone-800/50 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50"
-            >
-              <img src="assets/icons/nest.png" alt="Skill icon" class="h-6" />
-              <span>Nest</span>
-            </div>
-            <div
-              class="flex items-center gap-2 px-4 py-2 bg-stone-100 rounded-lg border border-stone-200 dark:border-stone-700 dark:bg-stone-800/50 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50"
-            >
-              <img src="assets/icons/remix.png" alt="Skill icon" class="h-6" />
-              <span>Remix</span>
-            </div>
-            <div
-              class="flex items-center gap-2 px-4 py-2 bg-stone-100 rounded-lg border border-stone-200 dark:border-stone-700 dark:bg-stone-800/50 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50"
-            >
-              <img src="assets/icons/figma.png" alt="Skill icon" class="h-6" />
-              <span>Figma</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="h-[1px] divider-fade"></div>
-
-        <div
-          class="flex flex-col gap-4 text-sm leading-6 font-medium dark:font-normal dark:text-white relative reveal"
-        >
-          <span
-            class="font-bold text-amber-700 md:absolute md:top-0 md:left-[-20px] md:translate-x-[-100%] dark:text-amber-500"
-          >
-            ✨ Blog
-          </span>
-          <p>
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >Writing</span
-            >
-            stories and poems (also
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >reading</span
-            >) was my hobbies since my childhood in which I still think I had a
-            knack (I'm not saying this out of self confidence, I still regret
-            that I became a software engineer instead of a world famous
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >author</span
-            >).
-          </p>
-          <p>
-            Somewhere in the period of building my career, I lost my skills on
-            writing and now, trying to redevelop that, reading a lot and
-            imagining a lot (I won't spend valuable time looking at the
-            ceiling).
-          </p>
-          <p>
-            I write
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >blog</span
-            >
-            posts nowadays, mostly technical things: challenges faced in
-            development, new features or tools I discovered, new tools or
-            solutions I built, and so on.
-          </p>
-          <p>
-            Here are some
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >recent posts</span
-            >
-            :
-          </p>
-
-          <div
-            id="posts"
-            class="grid items-stretch md:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-4"
-          ></div>
-        </div>
-
-        <div class="h-[1px] divider-fade"></div>
-
-        <div
-          class="flex flex-col gap-4 text-sm leading-6 font-medium dark:font-normal dark:text-white relative reveal"
-        >
-          <span
-            class="font-bold text-amber-700 md:absolute md:top-0 md:left-[-20px] md:translate-x-[-100%] dark:text-amber-500"
-          >
-            ✨ Career
-          </span>
-          <p>
-            Got my first
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >offer letter</span
-            >
-            at the final year of my
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >high school</span
-            >, while I was preparing for my exams. I was so much excited about
-            the industry and realized that it was the best opportunity to start
-            exploring.
-          </p>
-          <p>
-            Signed that offer letter after my exams and I was ready to go.
-            Almost everyone from my family and friends were concerned about me
-            choosing a job over higher education, but I had already figured out
-            my future.
-          </p>
-          <p>
-            Studying
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >Bachelor of Computer Application</span
-            >
-            at
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >Manipal University</span
-            >
-            along with my job now, which is almost manageable by a 21 year old.
-            Here is my
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >career roadmap</span
-            >
-            :
-          </p>
-
-          <div class="flex flex-col gap-4">
-            <div
-              class="flex flex-col gap-2 p-3 bg-stone-100 dark:bg-stone-800/40 rounded-lg border border-stone-200 dark:border-stone-700 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50"
-            >
-              <div class="flex items-center justify-between">
-                <h5 class="font-semibold text-sm">Web developer • Freelance</h5>
-                <span class="text-xs">March 2018 - March 2022</span>
-              </div>
-              <p class="text-xs text-stone-600 dark:text-stone-400">
-                React, Django, Next JS
-              </p>
-            </div>
-            <div
-              class="flex flex-col gap-2 p-3 bg-stone-100 dark:bg-stone-800/40 rounded-lg border border-stone-200 dark:border-stone-700 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50"
-            >
-              <div class="flex items-center justify-between">
-                <h5 class="font-semibold text-sm">
-                  Shopify developer • Final Apps
-                </h5>
-                <span class="text-xs">April 2022 - December 2025</span>
-              </div>
-              <p class="text-xs text-stone-600 dark:text-stone-400">
-                React, Nest JS, Remix
-              </p>
-            </div>
-            <div
-              class="flex flex-col gap-2 p-3 bg-amber-50 dark:bg-amber-950/30 rounded-lg border border-amber-200 dark:border-amber-900/40 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50"
-            >
-              <div class="flex items-center justify-between">
-                <h5 class="font-semibold text-sm">
-                  Product engineer • Accurate Saudi
-                </h5>
-                <span class="text-xs">December 2025 - Now</span>
-              </div>
-              <p class="text-xs text-stone-600 dark:text-stone-400">
-                ERP, Odoo, AWS
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="h-[1px] divider-fade"></div>
-
-        <div
-          class="flex flex-col gap-4 text-sm leading-6 font-medium dark:font-normal dark:text-white relative reveal"
-        >
-          <span
-            class="font-bold text-amber-700 md:absolute md:top-0 md:left-[-20px] md:translate-x-[-100%] dark:text-amber-500"
-          >
-            ✨ Projects
-          </span>
-          <p>
-            Designing and developing
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >static websites</span
-            >
-            was the primary gigs I could handle when I started freelancing web
-            development. One of my friends' brother had an
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >ERP</span
-            >
-            development company and they out-sourced web development projects,
-            of which I ended up the main contender.
-          </p>
-          <p>
-            Eventually, I got a project from a start-up which was a
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >web app</span
-            >
-            with almost
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >3K+ users</span
-            >, I could complete it in a few months which is running flawlessly
-            until now. Still building projects to solve problems of my own or
-            faced by others.
-          </p>
-          <p>
-            Listing out some of my
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >popular projects</span
-            >
-            :
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div
-              class="flex flex-col items-stretch gap-3 p-3 bg-stone-100 border border-stone-200 w-auto rounded-lg dark:bg-stone-800/50 dark:border-stone-700 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50"
-            >
-              <div
-                class="aspect-video bg-black rounded-md border border-stone-200 dark:border-stone-700"
-                style="background: url(assets/projects/farmfills.png); background-size: cover"
-              ></div>
-              <div class="flex flex-col gap-2 flex-1 justify-between">
-                <h4 class="font-bold text-md">Farmfills</h4>
-                <ul class="list-disc gap-2 flex flex-col pl-4">
-                  <li class="text-xs">
-                    A web app for subscribing dairy products delivery
-                  </li>
-                  <li class="text-xs">
-                    Customers, admin, delivery, dispatch portals
-                  </li>
-                  <li class="text-xs">Payment integration with Razor pay</li>
-                  <li class="text-xs">One time password login</li>
-                </ul>
-                <div
-                  class="flex gap-4 text-xs text-amber-700 dark:text-amber-400"
-                >
-                  <a href="https://farmfills.com/" class="flex">
-                    webpage
-                    <svg
-                      class="w-3"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                  </a>
-                  <a
-                    href="https://github.com/pulimoodan/farmfills-app"
-                    class="flex"
-                  >
-                    github
-                    <svg
-                      class="w-3"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="flex flex-col items-stretch gap-3 p-3 bg-stone-100 border border-stone-200 w-auto rounded-lg dark:bg-stone-800/50 dark:border-stone-700 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50"
-            >
-              <div
-                class="aspect-video bg-black rounded-md border border-stone-200 dark:border-stone-700"
-                style="background: url(assets/projects/publiso.png); background-size: cover"
-              ></div>
-              <div class="flex flex-col gap-2 flex-1 justify-between">
-                <h4 class="font-bold text-md">Publiso</h4>
-                <ul class="list-disc gap-2 flex flex-col pl-4">
-                  <li class="text-xs">A web app for reading popular e-books</li>
-                  <li class="text-xs">Users can follow authors</li>
-                  <li class="text-xs">Payment integration with Razor pay</li>
-                  <li class="text-xs">Reading feature without losing PDF</li>
-                </ul>
-                <div
-                  class="flex gap-4 text-xs text-amber-700 dark:text-amber-400"
-                >
-                  <a href="https://publiso.akbrews.com/" class="flex">
-                    webpage
-                    <svg
-                      class="w-3"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                  </a>
-                  <a href="https://github.com/pulimoodan/publiso" class="flex">
-                    github
-                    <svg
-                      class="w-3"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="flex flex-col items-stretch gap-3 p-3 bg-stone-100 border border-stone-200 w-auto rounded-lg dark:bg-stone-800/50 dark:border-stone-700 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50"
-            >
-              <div
-                class="aspect-video bg-black rounded-md border border-stone-200 dark:border-stone-700"
-                style="background: url(assets/projects/chali.png); background-size: cover"
-              ></div>
-              <div class="flex flex-col gap-2 flex-1 justify-between">
-                <h4 class="font-bold text-md">Chali</h4>
-                <ul class="list-disc gap-2 flex flex-col pl-4">
-                  <li class="text-xs">
-                    A web app for sharing and reacting jokes
-                  </li>
-                  <li class="text-xs">
-                    Users can follow each other and edit profile
-                  </li>
-                  <li class="text-xs">Bookmark, trending pages</li>
-                  <li class="text-xs">
-                    Notification system for reactions, comments
-                  </li>
-                </ul>
-                <div
-                  class="flex gap-4 text-xs text-amber-700 dark:text-amber-400"
-                >
-                  <a href="https://chali.akbrews.com/" class="flex">
-                    webpage
-                    <svg
-                      class="w-3"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                  </a>
-                  <a href="https://github.com/pulimoodan/Chali" class="flex">
-                    github
-                    <svg
-                      class="w-3"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="flex flex-col items-stretch gap-3 p-3 bg-stone-100 border border-stone-200 w-auto rounded-lg dark:bg-stone-800/50 dark:border-stone-700 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50"
-            >
-              <div
-                class="aspect-video bg-black rounded-md border border-stone-200 dark:border-stone-700"
-                style="background: url(assets/projects/thisorthat.png); background-size: cover"
-              ></div>
-              <div class="flex flex-col gap-2 flex-1 justify-between">
-                <h4 class="font-bold text-md">This or that</h4>
-                <ul class="list-disc gap-2 flex flex-col pl-4">
-                  <li class="text-xs">
-                    A web app for choosing the favourite from an image group
-                  </li>
-                  <li class="text-xs">Choose multiple images</li>
-                  <li class="text-xs">Restart poll after showing the result</li>
-                  <li class="text-xs">
-                    Start a new poll after showing the result
-                  </li>
-                </ul>
-                <div
-                  class="flex gap-4 text-xs text-amber-700 dark:text-amber-400"
-                >
-                  <a
-                    href="https://pulimoodan.github.io/This-or-that/"
-                    class="flex"
-                  >
-                    webpage
-                    <svg
-                      class="w-3"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                  </a>
-                  <a
-                    href="https://github.com/pulimoodan/This-or-that"
-                    class="flex"
-                  >
-                    github
-                    <svg
-                      class="w-3"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="h-[1px] divider-fade"></div>
-
-        <div
-          class="flex flex-col gap-4 text-sm leading-6 font-medium dark:font-normal dark:text-white relative reveal"
-        >
-          <span
-            class="font-bold text-amber-700 md:absolute md:top-0 md:left-[-20px] md:translate-x-[-100%] dark:text-amber-500"
-          >
-            ✨ Games
-          </span>
-          <p>
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >Game development</span
-            >
-            was the whole reason I touched a computer in the first place.
-            Somewhere in the career it quietly turned into a
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >hobby</span
-            >
-            I keep crawling back to. I just like building
-            small things that are annoyingly hard to put down.
-          </p>
-          <p>
-            These are
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >one-file games</span
-            >. No engine, no build, nothing to install (I can barely install
-            things myself). Open the page and play. Both are secretly about the
-            same thing:
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >greed</span
-            >, and the exact second it stops being worth it.
-          </p>
-          <p>
-            Go on, beat my
-            <span
-              class="bg-amber-100/60 px-1 rounded border border-amber-200 text-stone-700 italic dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100/90"
-              >high score</span
-            >
-            , then tell me you stopped at the right moment:
-          </p>
-
-          <div
-            id="games"
-            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"
-          ></div>
-        </div>
-
-        <div class="h-[1px] divider-fade"></div>
-
-        <div
-          class="flex flex-col gap-4 text-sm leading-6 font-medium dark:font-normal dark:text-white relative text-center text-xs"
-        >
-          <p>
-            Handcrafted by
-            <span class="text-amber-700 dark:text-amber-400">Akbar Ali</span>
-            with
-            <a
-              href="https://tailwindcss.com/"
-              class="text-amber-700 dark:text-amber-400 link-underline"
-            >
-              tailwind css
-            </a>
-            . Inspired from
-            <a
-              href="https://leerob.io/"
-              class="text-amber-700 dark:text-amber-400 link-underline"
-            >
-              leerob.io
-            </a>
-            . <br />
-            <span class="text-stone-500">Last updated - July 2026</span>
-          </p>
-        </div>
+    <header>
+      <div class="photos">
+        <span class="print wait"><img decoding="async" src="assets/images/me-1.webp" width="228" height="285" alt="Akbar in a checked shirt, sitting in an office chair" /></span>
+        <span class="print wait"><img decoding="async" src="assets/images/me-2.webp" width="228" height="285" alt="Akbar mid-conversation at a table" /></span>
+        <span class="print wait"><img decoding="async" src="assets/images/me-3.webp" width="228" height="285" alt="Akbar laughing by the water" /></span>
+        <span class="print wait"><img decoding="async" src="assets/images/me-4.webp" width="228" height="285" alt="Akbar on a cafe stool, looking out of the window" /></span>
       </div>
+      <h1>I’m Akbar Ali. <span>I design and build products, and make small games for fun.</span></h1>
+    </header>
+
+    <main>
+      <section id="products">
+        <h2>Products</h2>
+        <div class="grid">
+          <a class="perch" href="https://wingback.dev" target="_blank" rel="noopener">
+            <div class="thumb wait"><img fetchpriority="high" decoding="async" src="assets/products/wingback-640.webp" srcset="assets/products/wingback-640.webp 640w, assets/products/wingback-1080.webp 1080w" sizes="(max-width: 520px) calc(100vw - 40px), 310px" width="1080" height="675" alt="Wingback homepage" /></div>
+            <h3>Wingback</h3>
+            <p class="quiet">Tests every code change in a running copy of your app.</p>
+          </a>
+          <a class="perch" href="https://botrecap.com" target="_blank" rel="noopener">
+            <div class="thumb wait"><img decoding="async" src="assets/products/botrecap-640.webp" srcset="assets/products/botrecap-640.webp 640w, assets/products/botrecap-1080.webp 1080w" sizes="(max-width: 520px) calc(100vw - 40px), 310px" width="1080" height="675" alt="BotRecap homepage" /></div>
+            <h3>BotRecap</h3>
+            <p class="quiet">Gives your AI agents a shared memory.</p>
+          </a>
+          <a class="perch" href="https://viralpatterns.co" target="_blank" rel="noopener">
+            <div class="thumb wait"><img loading="lazy" decoding="async" src="assets/products/viralpatterns-640.webp" srcset="assets/products/viralpatterns-640.webp 640w, assets/products/viralpatterns-1080.webp 1080w" sizes="(max-width: 520px) calc(100vw - 40px), 310px" width="1080" height="675" alt="Viral Patterns homepage" /></div>
+            <h3>Viral Patterns</h3>
+            <p class="quiet">Proven hooks and formats for your AI agent.</p>
+          </a>
+          <a class="perch" href="https://cutsfolio.com" target="_blank" rel="noopener">
+            <div class="thumb wait"><img loading="lazy" decoding="async" src="assets/products/cutsfolio-640.webp" srcset="assets/products/cutsfolio-640.webp 640w, assets/products/cutsfolio-1080.webp 1080w" sizes="(max-width: 520px) calc(100vw - 40px), 310px" width="1080" height="675" alt="Cutsfolio homepage" /></div>
+            <h3>Cutsfolio</h3>
+            <p class="quiet">Video editing skills for your AI agent.</p>
+          </a>
+        </div>
+        <div class="list">
+          <a class="perch" href="https://supereditor.app" target="_blank" rel="noopener">
+            <div class="thumb wait"><img loading="lazy" decoding="async" src="assets/products/supereditor-400.webp" width="400" height="250" alt="Super Editor homepage" /></div>
+            <div>
+              <h3>Super Editor</h3>
+              <p class="quiet">Edit video by describing it.</p>
+            </div>
+          </a>
+          <a class="perch" href="https://backtooffline.com" target="_blank" rel="noopener">
+            <div class="thumb wait"><img loading="lazy" decoding="async" src="assets/products/backtooffline-400.webp" width="400" height="250" alt="Back To Offline homepage" /></div>
+            <div>
+              <h3>Back To Offline</h3>
+              <p class="quiet">A guide to less screen time.</p>
+            </div>
+          </a>
+          <div class="perch">
+            <div class="thumb wait"><img loading="lazy" decoding="async" src="assets/products/copybox-400.webp" width="400" height="250" alt="Copybox homepage" /></div>
+            <div>
+              <h3>Copybox</h3>
+              <p class="quiet">A Mac clipboard that suggests what to paste. Coming soon.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="games">
+        <h2>Games</h2>
+        <div class="games" id="game-list">
+          <div aria-hidden="true"><div class="thumb wait"></div><span class="bar"></span></div>
+          <div aria-hidden="true"><div class="thumb wait"></div><span class="bar"></span></div>
+          <div aria-hidden="true"><div class="thumb wait"></div><span class="bar"></span></div>
+          <div aria-hidden="true"><div class="thumb wait"></div><span class="bar"></span></div>
+          <div aria-hidden="true"><div class="thumb wait"></div><span class="bar"></span></div>
+          <div aria-hidden="true"><div class="thumb wait"></div><span class="bar"></span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Work</h2>
+        <ul class="work">
+          <li>Tech lead, Accurate Saudi <span class="quiet">2025 to now</span></li>
+          <li>Tech lead, Final Apps <span class="quiet">2022 to 2025</span></li>
+          <li>Freelance web developer <span class="quiet">2018 to 2022</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <section id="contact">
+      <h2>Say hi</h2>
+      <div class="links">
+        <a href="mailto:akbaraliongo@gmail.com">Email</a>
+        <a href="https://github.com/pulimoodan">GitHub</a>
+        <a href="https://www.linkedin.com/in/pulimoodan">LinkedIn</a>
+        <a href="https://x.com/heyakbarali">X</a>
+        <a href="https://dev.to/akbrews">Dev.to</a>
+        <a href="https://medium.com/@pulimoodan">Medium</a>
+      </div>
+    </section>
+
+    <!-- The frog from Hopper. It sits on whichever product or game you point at. -->
+    <div id="frog" aria-hidden="true">
+      <svg viewBox="-42 -78 84 80">
+        <defs><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#78d76e" /><stop offset="1" stop-color="#3fa74c" /></linearGradient></defs>
+        <g fill="#3c9a46"><ellipse cx="-24.5" cy="-4" rx="14.4" ry="6" /><ellipse cx="24.5" cy="-4" rx="14.4" ry="6" /></g>
+        <ellipse cy="-28" rx="36" ry="31" fill="url(#skin)" />
+        <ellipse cy="-20" rx="21.6" ry="17" fill="#e6ffdc" opacity=".5" />
+        <g fill="#57c257"><circle cx="-18.7" cy="-60.7" r="14.4" /><circle cx="18.7" cy="-60.7" r="14.4" /></g>
+        <g fill="#fff"><circle cx="-18.7" cy="-60.7" r="10" /><circle cx="18.7" cy="-60.7" r="10" /></g>
+        <g id="pupils" fill="#12181a"><circle cx="-18.7" cy="-60.7" r="4.6" /><circle cx="18.7" cy="-60.7" r="4.6" /></g>
+        <g fill="#57c257"><circle class="lid" cx="-18.7" cy="-60.7" r="10.6" /><circle class="lid" cx="18.7" cy="-60.7" r="10.6" /></g>
+        <path d="M-18 -18.5A20.2 20.2 0 0 0 18 -18.5" fill="none" stroke="#1f5a2a" stroke-width="3" stroke-linecap="round" />
+      </svg>
     </div>
 
     <script>
-      const sunIcon = document.getElementById("sun-icon");
-      const moonIcon = document.getElementById("moon-icon");
-
-      function applyTheme(dark) {
-        document.body.classList.toggle("dark", dark);
-        sunIcon.classList.toggle("hidden", !dark);
-        moonIcon.classList.toggle("hidden", dark);
+      // A frame stops shimmering once its picture has loaded, or has failed.
+      function settle(img) {
+        const done = () => img.parentElement?.classList.remove("wait");
+        if (img.complete && img.naturalWidth) return done();
+        img.addEventListener("load", done, { once: true });
+        img.addEventListener("error", done, { once: true });
       }
+      document.querySelectorAll(".wait img").forEach(settle);
 
-      applyTheme(localStorage.getItem("theme") === "dark");
-
-      document
-        .getElementById("dark-toggle")
-        .addEventListener("click", function () {
-          const dark = !document.body.classList.contains("dark");
-          localStorage.setItem("theme", dark ? "dark" : "light");
-          applyTheme(dark);
-        });
-
-      const arrowIcon =
-        '<svg class="w-5 inline text-amber-700 dark:text-amber-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd" /></svg>';
-
-      async function fetchPosts() {
-        try {
-          const res = await fetch(
-            "https://dev.to/api/articles?username=akbrews&per_page=4"
-          );
-          const posts = await res.json();
-          const container = document.getElementById("posts");
-          container.innerHTML = "";
-          for (const post of posts) {
-            const card = document.createElement("a");
-            card.href = post.url;
-            card.className =
-              "flex flex-col gap-3 p-3 bg-stone-100 border border-stone-200 w-auto rounded-lg dark:bg-stone-800/50 dark:border-stone-700 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50";
-
-            const img = document.createElement("img");
-            img.src = post.cover_image || post.social_image;
-            img.alt = "Header image";
-            img.className = "aspect-video w-full object-cover rounded-md";
-
-            const heading = document.createElement("h4");
-            heading.className = "font-bold text-sm";
-            heading.textContent = post.title;
-
-            const description = document.createElement("p");
-            description.className = "font-medium dark:font-normal text-xs";
-            description.textContent = (post.description || "").slice(0, 80);
-            description.insertAdjacentHTML("beforeend", " " + arrowIcon);
-
-            card.append(img, heading, description);
-            container.appendChild(card);
+      // games.json is the list; a game without a cover image shows its emoji.
+      fetch("games.json")
+        .then((r) => r.json())
+        .then((games) => {
+          const cards = document.createDocumentFragment();
+          for (const g of games) {
+            const a = document.createElement("a");
+            a.className = "perch";
+            a.href = `games/${encodeURIComponent(g.slug)}/`;
+            const thumb = document.createElement("div");
+            thumb.className = "thumb wait";
+            const emoji = document.createElement("span");
+            emoji.textContent = g.emoji;
+            emoji.setAttribute("aria-hidden", "true");
+            const img = new Image();
+            img.alt = "";
+            img.loading = "lazy";
+            img.decoding = "async";
+            img.width = 480;
+            img.height = 360;
+            img.onerror = () => {
+              thumb.classList.remove("wait");
+              thumb.style.background = g.gradient;
+              img.replaceWith(emoji);
+            };
+            img.src = `assets/games/${encodeURIComponent(g.slug)}.webp`;
+            thumb.append(img);
+            settle(img);
+            const h = document.createElement("h3");
+            h.textContent = g.title;
+            a.append(thumb, h);
+            cards.append(a);
           }
-        } catch (error) {
-          console.error("Failed to load blog posts", error);
+          document.getElementById("game-list").replaceChildren(cards);
+        })
+        .catch((e) => console.error("Failed to load games", e));
+
+      (() => {
+        const frog = document.getElementById("frog");
+        const pupils = document.getElementById("pupils");
+        const calm = matchMedia("(prefers-reduced-motion: reduce)");
+        const CROUCH = 130, SETTLE = 520;
+        let perch = document.querySelector(".perch");
+        let next = null, hop = null, at = { x: 0, y: 0 };
+
+        const spot = (el) => {
+          const t = el.querySelector(".thumb").getBoundingClientRect();
+          const b = document.body.getBoundingClientRect();
+          return { x: t.left - b.left + t.width * 0.8, y: t.top - b.top + 1 };
+        };
+        const pose = (x, y, sx = 1, sy = 1, tilt = 0) => {
+          at = { x, y };
+          frog.style.transform = `translate(${x - 23}px, ${y - frog.offsetHeight}px) rotate(${tilt}deg) scale(${sx}, ${sy})`;
+        };
+        const rest = () => { const s = spot(perch); pose(s.x, s.y); };
+        const look = (dx, dy) => pupils.setAttribute("transform", `translate(${dx} ${dy})`);
+
+        function go(el) {
+          if (el === perch && !hop) return;
+          if (hop) { next = el; return; }
+          if (calm.matches) { perch = el; rest(); return; }
+          const from = { ...at }, to = spot(el);
+          const dist = Math.hypot(to.x - from.x, to.y - from.y);
+          perch = el;
+          hop = { from, el, t0: performance.now(), air: Math.min(760, 330 + dist * 0.55), lift: Math.min(150, 46 + dist * 0.16) };
+          look(Math.sign(Math.round(to.x - from.x)) * 3.5, Math.sign(Math.round(to.y - from.y)) * 3);
+          requestAnimationFrame(step);
         }
-      }
 
-      fetchPosts();
-
-      const cardArrow =
-        '<svg class="w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd" /></svg>';
-
-      function escapeHtml(str) {
-        return String(str).replace(
-          /[&<>"']/g,
-          (c) =>
-            ({
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              '"': "&quot;",
-              "'": "&#39;",
-            }[c])
-        );
-      }
-
-      async function renderGames() {
-        const container = document.getElementById("games");
-        if (!container) return;
-        try {
-          const res = await fetch("games.json");
-          const games = await res.json();
-          container.innerHTML = games
-            .map(
-              (g) => `
-            <a
-              href="games/${encodeURIComponent(g.slug)}/"
-              class="flex flex-col items-stretch gap-3 p-3 bg-stone-100 border border-stone-200 w-auto rounded-lg dark:bg-stone-800/50 dark:border-stone-700 transition-colors duration-200 hover:border-amber-300 dark:hover:border-amber-700/50"
-            >
-              <div
-                class="aspect-video rounded-md border border-stone-200 dark:border-stone-700 overflow-hidden relative flex items-end p-3"
-                style="background: ${escapeHtml(g.gradient)}"
-              >
-                <span class="absolute top-2 right-3 text-2xl">${escapeHtml(
-                  g.emoji
-                )}</span>
-                <div class="text-white">
-                  <div class="font-bold uppercase tracking-[0.25em] text-sm">${escapeHtml(
-                    g.title
-                  )}</div>
-                  <div class="text-[10px] tracking-wide text-white/70">${escapeHtml(
-                    g.tagline
-                  )}</div>
-                </div>
-              </div>
-              <div class="flex flex-col gap-2 flex-1 justify-between">
-                <p class="text-xs">${escapeHtml(g.line)}</p>
-                <div class="flex gap-4 text-xs text-amber-700 dark:text-amber-400">
-                  <span class="flex">play ${cardArrow}</span>
-                </div>
-              </div>
-            </a>`
-            )
-            .join("");
-        } catch (error) {
-          console.error("Failed to load games", error);
-        }
-      }
-
-      renderGames();
-
-      const progressBar = document.getElementById("scroll-progress");
-      function updateScrollProgress() {
-        const scrollTop = window.scrollY;
-        const docHeight =
-          document.documentElement.scrollHeight - window.innerHeight;
-        const progress = docHeight > 0 ? scrollTop / docHeight : 0;
-        progressBar.style.transform = `scaleX(${progress})`;
-      }
-      window.addEventListener("scroll", updateScrollProgress, {
-        passive: true,
-      });
-      updateScrollProgress();
-
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("in-view");
-              revealObserver.unobserve(entry.target);
-            }
+        function step(now) {
+          const { from, el, t0, air, lift } = hop;
+          const t = now - t0;
+          const to = spot(el);
+          if (t < CROUCH) {
+            // wind up: sink before leaving
+            const k = Math.sin((t / CROUCH) * Math.PI * 0.5);
+            pose(from.x, from.y, 1 + 0.2 * k, 1 - 0.3 * k);
+          } else if (t < CROUCH + air) {
+            const p = (t - CROUCH) / air;
+            const x = from.x + (to.x - from.x) * p;
+            const y = from.y + (to.y - from.y) * p - lift * 4 * p * (1 - p);
+            const speed = Math.abs(1 - 2 * p); // fast at the ends, floaty at the top
+            const lean = Math.max(-16, Math.min(16, (to.x - from.x) * 0.06)) * (1 - 2 * p);
+            pose(x, y, 1 - 0.12 * speed, 1 + 0.18 * speed, lean);
+          } else if (t < CROUCH + air + SETTLE) {
+            // land: squash, then a small damped wobble
+            const s = (t - CROUCH - air) / 1000;
+            const w = Math.exp(-9 * s) * Math.cos(s * 26);
+            pose(to.x, to.y, 1 + 0.24 * w, 1 - 0.32 * w);
+            if (next && s > 0.09) { hop = null; const n = next; next = null; if (n !== perch) return go(n); hop = { from, el, t0, air, lift }; }
+          } else {
+            hop = null; look(0, 0); rest();
+            if (next) { const n = next; next = null; go(n); }
+            return;
           }
-        },
-        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-      );
-      document
-        .querySelectorAll(".reveal")
-        .forEach((el) => revealObserver.observe(el));
+          requestAnimationFrame(step);
+        }
+
+        const point = (e) => { const el = e.target.closest?.(".perch"); if (el) go(el); };
+        document.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") point(e); });
+        document.addEventListener("focusin", point);
+
+        // Touch has no hover, so the frog keeps up with the scroll instead.
+        if (matchMedia("(hover: none)").matches) {
+          let timer;
+          addEventListener("scroll", () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              const mid = innerHeight * 0.4;
+              let best = null, gap = Infinity;
+              for (const el of document.querySelectorAll(".perch")) {
+                const d = Math.abs(el.querySelector(".thumb").getBoundingClientRect().top - mid);
+                if (d < gap) { gap = d; best = el; }
+              }
+              if (best && gap < innerHeight * 0.6) go(best);
+            }, 140);
+          }, { passive: true });
+        }
+
+        (function blink() {
+          setTimeout(() => {
+            if (!calm.matches) { frog.classList.add("blink"); setTimeout(() => frog.classList.remove("blink"), 110); }
+            blink();
+          }, 2200 + Math.random() * 3200);
+        })();
+
+        new ResizeObserver(() => { if (!hop) rest(); }).observe(document.body);
+        rest();
+        frog.style.visibility = "visible";
+      })();
     </script>
   </body>
 </html>
